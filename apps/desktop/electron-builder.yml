@@ -1,0 +1,49 @@
+appId: com.brandonsaunders.offlinecoding
+productName: Offline Coding
+directories:
+  buildResources: build
+extraResources:
+  - from: out/main/practice
+    to: practice
+files:
+  - '!out/main/practice/**'
+  - '!**/*.ocbackup'
+  - '!**/signing.pem'
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!scripts/*'
+  - '!dist/**'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+asarUnpack:
+  - out/main/install-update
+  - resources/**
+  - node_modules/pyright/**
+  - node_modules/@bjorn3/browser_wasi_shim/**
+  - node_modules/fflate/**
+  - node_modules/unpdf/**
+win:
+  executableName: offline-coding
+nsis:
+  artifactName: offline-coding-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+mac:
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.inherit.plist
+  notarize: false
+dmg:
+  artifactName: offline-coding-${version}.${ext}
+linux:
+  target:
+    - AppImage
+    - snap
+    - deb
+  maintainer: Brandon Saunders
+  category: Utility
+appImage:
+  artifactName: offline-coding-${version}.${ext}
+npmRebuild: false

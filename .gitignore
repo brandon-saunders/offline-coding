@@ -1,0 +1,41 @@
+node_modules/
+out/
+dist/
+.DS_Store
+.eslintcache
+*.log
+
+# Pinned, redistributable WASI runtime fetched during desktop setup.
+/apps/desktop/resources/protected/
+
+# Portable backups contain private code, history and conversations.
+*.ocbackup
+
+# Local Mac release signing key
+signing.pem
+
+# Local credentials, profiles and practice data
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.p12
+*.p8
+*.key
+*.keychain*
+*.sqlite*
+*.db
+*.jsonl
+.auth/
+.codex/
+.tracker/
+verified-library/
+personal-practice/
+backups/
+chatgpt-profile.json
+chatgpt-host.json
+auth.json
+providers.json
+protected-drafts.json
+archived-problems.json

@@ -1,0 +1,15 @@
+/archive/
+/.venv
+/.pytest_cache/
+/.ruff_cache/
+__pycache__/
+*.py[cod]
+/.tracker/
+/docs/
+.DS_Store
+
+# The shipped exercise files are already tracked. Keep personal additions local.
+/leetcode/
+/oa-prep/
+/project-based/
+/.stubs/

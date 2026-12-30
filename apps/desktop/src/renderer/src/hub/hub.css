@@ -1,0 +1,134 @@
+/* Window and title bar. */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+.hub {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.hub-body {
+  --panel-transition: 0.35s var(--ease);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: clip;
+}
+
+.hub-ic {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- title bar: the window's drag area; every control opts out ---------- */
+
+/* where the bar's left group starts, per platform */
+:root {
+  --hub-tb-left: 12px;
+}
+:root[data-platform='darwin'] {
+  /* Reserve 96 native points for the window buttons even when zoomed out. */
+  --hub-tb-left: calc(96px / var(--hub-zoom, 1));
+}
+.hub-titlebar {
+  position: relative;
+  z-index: 40;
+  flex: none;
+  height: 48px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--canvas);
+  -webkit-app-region: drag;
+  user-select: none;
+}
+.hub-titlebar button {
+  -webkit-app-region: no-drag;
+}
+.hub-tb-left {
+  position: absolute;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  left: var(--hub-tb-left);
+}
+.hub-tb-left .btn:disabled {
+  opacity: 0.35;
+}
+
+.hub-tb-right {
+  position: absolute;
+  top: 8px;
+  right: max(12px, calc(100% - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100%) + 8px));
+}
+#composer-toggle[aria-expanded='true'] {
+  background: var(--selected-bg);
+  color: var(--primary-hover);
+}
+.composer-dock {
+  position: relative;
+  flex: none;
+  background: var(--surface-05);
+  border-left: 1px solid var(--hairline);
+  container-type: size;
+  width: var(--composer-width);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Slide the whole panel so its text never reflows during a toggle. */
+  .composer-dock {
+    transition:
+      margin-right var(--panel-transition),
+      opacity 0.2s,
+      display var(--panel-transition) allow-discrete;
+  }
+  .composer-dock[hidden] {
+    margin-right: calc(-1 * var(--composer-width));
+    opacity: 0;
+  }
+  @starting-style {
+    .composer-dock:not([hidden]) {
+      margin-right: calc(-1 * var(--composer-width));
+      opacity: 0;
+    }
+  }
+}
+.composer-resize {
+  position: absolute;
+  inset: 0 auto 0 -4px;
+  width: 7px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 15;
+}
+.composer-resize:is(:hover, :active, :focus-visible)::after {
+  content: '';
+  display: block;
+  margin-left: 3px;
+  height: 100%;
+  width: 2px;
+  background: var(--primary-hover);
+}
+.hub-body > .blank {
+  flex: 1;
+  min-width: 0;
+}
